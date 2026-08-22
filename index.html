@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#101B14" />
+
+  <title>Assassina_KatGR</title>
+
+  <meta
+    name="description"
+    content="Assassina_KatGR — Tenno player, RPG gamer and streamer."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ==========================================================
+       ASSASSINA_KATGR — Editorial (dark silk / cream)
+       Palette lifted from reference: ink green-black, burnt
+       orange silk, warm cream. Serif display + spaced caps.
+    ========================================================== */
+
+    :root {
+      --cream: #ECE7DC;
+      --cream-dim: rgba(236, 231, 220, 0.64);
+      --ink: #101B14;            /* page-dark / hero */
+      --card-dark: #13221A;      /* player & community cards */
+      --orange: #C9762E;
+      --orange-hi: #E29A4C;
+      --orange-deep: #8F4E1D;
+
+      --fg: #141B16;             /* text on cream */
+      --muted: rgba(20, 27, 22, 0.55);
+      --line: rgba(20, 27, 22, 0.16);
+
+      --serif: "Playfair Display", "Georgia", "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+              "Helvetica Neue", Arial, sans-serif;
+
+      --gutter: clamp(18px, 5vw, 28px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--fg);
+
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.5;
+
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    ::selection {
+      background: rgba(201, 118, 46, 0.3);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      touch-action: manipulation;
+    }
+
+    img { display: block; }
+
+    .page {
+      width: min(520px, 100%);
+      margin-inline: auto;
+    }
+
+    /* =========================
+       SILK TEXTURE (pure CSS)
+    ========================= */
+
+    .silk {
+      position: relative;
+      overflow: hidden;
+      background: var(--ink);
+      isolation: isolate;
+    }
+
+    .silk::before,
+    .silk::after {
+      content: "";
+      position: absolute;
+      inset: -45%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* luminous amber pools */
+    .silk::before {
+      background:
+        radial-gradient(38% 52% at 68% 22%, #FFC069 0%, rgba(255, 178, 92, 0.85) 40%, transparent 72%),
+        radial-gradient(52% 46% at 16% 56%, rgba(248, 148, 48, 0.98), transparent 72%),
+        radial-gradient(64% 56% at 88% 88%, rgba(232, 118, 30, 0.95), transparent 76%),
+        radial-gradient(46% 42% at 44% 6%, rgba(210, 104, 30, 0.9), transparent 78%),
+        radial-gradient(95% 85% at 50% 42%, rgba(228, 128, 38, 0.55), transparent 82%);
+      filter: blur(26px);
+      transform: rotate(-18deg) scale(1.15);
+    }
+
+    /* fold streaks */
+    .silk::after {
+      background:
+        linear-gradient(112deg,
+          transparent 36%,
+          rgba(255, 230, 180, 0.65) 43%,
+          rgba(150, 76, 22, 0.35) 49%,
+          transparent 55%,
+          transparent 59%,
+          rgba(255, 196, 118, 0.55) 66%,
+          transparent 73%,
+          rgba(160, 82, 24, 0.35) 79%,
+          transparent 87%
+        );
+      filter: blur(8px);
+      transform: rotate(-4deg);
+    }
+
+    /* =========================
+       HERO
+    ========================= */
+
+    .hero {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+
+      min-height: clamp(340px, 96vw, 440px);
+      padding:
+        calc(env(safe-area-inset-top, 0px) + 34px)
+        var(--gutter)
+        150px;
+      text-align: center;
+    }
+
+    /* Accessible heading — the video carries the visual name */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .announce {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--cream);
+      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    .announce::before,
+    .announce::after {
+      content: "";
+      width: 30px;
+      height: 1px;
+      background: rgba(236, 231, 220, 0.38);
+    }
+
+    /* ---- Hero background video ---- */
+
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 45% 50%;
+      z-index: 0;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+
+      background:
+        linear-gradient(to bottom,
+          rgba(16, 27, 20, 0.45) 0%,
+          rgba(16, 27, 20, 0.18) 38%,
+          rgba(16, 27, 20, 0.78) 100%);
+    }
+
+    /* ---- Portrait circle straddling hero/cream ---- */
+
+    .portrait-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: -172px;
+      padding-inline: var(--gutter);
+    }
+
+    .portrait {
+      position: relative;
+      width: min(232px, 62vw);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.09),
+        0 0 0 6px var(--cream),
+        0 28px 64px rgba(16, 27, 20, 0.4);
+    }
+
+    .portrait img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: inherit;
+      z-index: 1;
+    }
+
+    /* =========================
+       SOCIALS
+    ========================= */
+
+    .socials {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: clamp(20px, 6vw, 30px);
+
+      padding: 30px var(--gutter) 6px;
+    }
+
+    .social svg {
+      width: 22px;
+      height: 22px;
+      fill: var(--fg);
+      transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.25, 0.9, 0.35, 1.2);
+    }
+
+    .social:hover svg {
+      opacity: 0.55;
+      transform: translateY(-2px);
+    }
+
+    /* =========================
+       PLAYER — TWITCH CARD
+    ========================= */
+
+    .player-wrap {
+      padding: 18px var(--gutter) 0;
+    }
+
+    .player {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--card-dark);
+      box-shadow: 0 18px 44px rgba(16, 27, 20, 0.28);
+
+      transition: transform 0.22s cubic-bezier(0.25, 0.9, 0.35, 1.2),
+                  box-shadow 0.22s ease;
+    }
+
+    .player:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 24px 54px rgba(16, 27, 20, 0.34);
+    }
+
+    .player-art {
+      position: relative;
+      min-height: 96px;
+      display: grid;
+      place-items: center;
+    }
+
+    .player-art.silk {
+      border-radius: 0;
+    }
+
+    .play-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1.5px solid var(--cream);
+      display: grid;
+      place-items: center;
+      background: rgba(16, 27, 20, 0.25);
+    }
+
+    .play-btn svg {
+      width: 13px;
+      height: 13px;
+      fill: var(--cream);
+      margin-left: 2px;
+    }
+
+    .player-body {
+      padding: 14px 16px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+    }
+
+    .player-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .player-titles strong {
+      display: flex;
+      align-items: center;
+      font-family: var(--sans);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: var(--cream);
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #E4572E;
+      margin-right: 8px;
+      animation: pulseDot 1.7s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    .player-titles span {
+      display: block;
+      margin-top: 2px;
+      font-size: 12.5px;
+      color: rgba(236, 231, 220, 0.55);
+    }
+
+    .player-brand {
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+
+    .player-brand svg {
+      width: 19px;
+      height: 19px;
+      fill: var(--cream-dim);
+    }
+
+    .player-progress {
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(236, 231, 220, 0.16);
+      overflow: hidden;
+      margin-top: 12px;
+    }
+
+    .player-progress span {
+      display: block;
+      height: 100%;
+      width: 62%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--orange), var(--orange-hi));
+    }
+
+    /* =========================
+       NUMBERED LINK LIST
+    ========================= */
+
+    .list-section {
+      padding: 34px var(--gutter) 0;
+    }
+
+    .rows {
+      list-style: none;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .row-link {
+      display: grid;
+      grid-template-columns: 46px 1fr auto;
+      align-items: center;
+      gap: 16px;
+
+      padding: 17px 2px;
+      border-top: 1px solid var(--line);
+
+      transition: opacity 0.18s ease, transform 0.25s cubic-bezier(0.22, 0.9, 0.32, 1);
+    }
+
+    .row-link:hover {
+      opacity: 1;
+      transform: translateX(5px);
+    }
+
+    .row-link:hover .row-num {
+      color: var(--orange);
+    }
+    .row-link:active { opacity: 0.4; }
+
+    .row-thumb {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+    }
+
+    .row-thumb.silk { border-radius: 50%; }
+
+    .row-thumb svg {
+      width: 19px;
+      height: 19px;
+      fill: var(--cream);
+      filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.45));
+      z-index: 1;
+    }
+
+    .row-label {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .row-num {
+      font-family: var(--serif);
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--fg);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* =========================
+       SECTION HEADINGS
+    ========================= */
+
+    .kicker {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* =========================
+       STREAM GOALS
+    ========================= */
+
+    .goals-section {
+      padding: 36px var(--gutter) 0;
+    }
+
+    .goal {
+      padding: 16px 2px;
+      border-top: 1px solid var(--line);
+    }
+
+    .goals-list { border-bottom: 1px solid var(--line); }
+
+    .goal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .goal-head span {
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .goal-head em {
+      font-style: normal;
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .goal-bar {
+      margin-top: 10px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(20, 27, 22, 0.12);
+      overflow: hidden;
+    }
+
+    .goal-bar span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--orange), var(--orange-hi));
+    }
+
+    .goal-note {
+      display: block;
+      margin-top: 7px;
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    /* =========================
+       COMMUNITY
+    ========================= */
+
+    .community-section {
+      padding: 34px var(--gutter) 0;
+    }
+
+    .community {
+      display: grid;
+      grid-template-columns: 52px 1fr auto;
+      align-items: center;
+      gap: 15px;
+      padding: 13px 18px 13px 13px;
+      border-radius: 14px;
+      background: var(--card-dark);
+      box-shadow: 0 18px 44px rgba(16, 27, 20, 0.28);
+      transition: transform 0.22s cubic-bezier(0.25, 0.9, 0.35, 1.2);
+    }
+
+    .community:hover { transform: translateY(-2px); }
+
+    .community-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+    }
+
+    .community-thumb svg {
+      width: 22px;
+      height: 22px;
+      fill: var(--cream);
+      z-index: 1;
+    }
+
+    .community h2 {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--cream);
+    }
+
+    .community p {
+      margin-top: 2px;
+      font-size: 12px;
+      color: rgba(236, 231, 220, 0.55);
+    }
+
+    .join-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+    }
+
+    /* =========================
+       ABOUT
+    ========================= */
+
+    .about-section {
+      padding: 36px var(--gutter) 0;
+      text-align: center;
+    }
+
+    .about-section p {
+      max-width: 44ch;
+      margin: 14px auto 0;
+      font-family: var(--serif);
+      font-size: 16.5px;
+      line-height: 1.65;
+      color: rgba(20, 27, 22, 0.82);
+    }
+
+    .chips {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 9px;
+    }
+
+    .chip {
+      padding: 7px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    footer {
+      margin-top: 44px;
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 30px);
+      text-align: center;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* =========================
+       ENTRANCE MOTION
+    ========================= */
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    .portrait-wrap,
+    .socials,
+    .player-wrap,
+    .list-section,
+    .goals-section,
+    .community-section,
+    .about-section {
+      animation: rise 0.7s cubic-bezier(0.22, 0.9, 0.32, 1) backwards;
+    }
+
+    .socials          { animation-delay: 0.08s; }
+    .player-wrap      { animation-delay: 0.16s; }
+    .list-section     { animation-delay: 0.24s; }
+    .goals-section    { animation-delay: 0.32s; }
+    .community-section{ animation-delay: 0.40s; }
+    .about-section    { animation-delay: 0.48s; }
+
+    /* =========================
+       TABLET
+    ========================= */
+
+    @media (min-width: 700px) {
+      .hero {
+        padding-top: calc(env(safe-area-inset-top, 0px) + 52px);
+        min-height: 500px;
+      }
+      .hero-video { object-position: center; }
+      .portrait { width: 250px; }
+      .portrait-wrap { margin-top: -186px; }
+    }
+
+    /* =========================
+       ACCESSIBILITY
+    ========================= */
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--orange);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="page">
+
+    <!-- ============ HERO ============ -->
+
+    <header class="hero silk">
+
+      <video
+        class="hero-video"
+        src="src/assasina.mp4"
+        poster="src/assasina.png"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        disablepictureinpicture
+        aria-hidden="true"
+      ></video>
+
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <p class="announce">New content dropping soon</p>
+
+      <h1 class="sr-only">Assassina_KatGR</h1>
+
+    </header>
+
+
+    <!-- ============ PORTRAIT ============ -->
+
+    <div class="portrait-wrap">
+
+      <div class="portrait silk">
+        <img src="src/assasina.png" alt="Assassina Kat" />
+      </div>
+
+    </div>
+
+
+    <!-- ============ SOCIALS ============ -->
+
+    <nav class="socials" aria-label="Social profiles">
+
+      <a
+        class="social"
+        href="https://www.twitch.tv/assassina_katgr"
+        target="_blank" rel="noopener"
+        aria-label="Twitch"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/></svg>
+      </a>
+
+      <a
+        class="social"
+        href="https://www.instagram.com/assassinakatgr/"
+        target="_blank" rel="noopener"
+        aria-label="Instagram"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"/></svg>
+      </a>
+
+      <a
+        class="social"
+        href="https://www.youtube.com/channel/UCI0XS1JaOuUCAPsI_MWtgSQ"
+        target="_blank" rel="noopener"
+        aria-label="YouTube"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+      </a>
+
+      <a
+        class="social"
+        href="https://www.tiktok.com/@assassina_katgr"
+        target="_blank" rel="noopener"
+        aria-label="TikTok"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+      </a>
+
+      <a
+        class="social"
+        href="https://discord.gg/VjPJ2fzdJh"
+        target="_blank" rel="noopener"
+        aria-label="Discord"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.1251-1.2949-.2761-1.9274-.4532-.0513-.0147-.0631-.0796-.0231-.1108.1295-.0961.2585-.1962.3824-.2966a.0742.0742 0 01.0775-.0103c3.9278 1.7933 8.18 1.7933 12.0618 0a.0739.0739 0 01.0785.0095c.1239.1005.2529.2015.3832.2976a.0761.0761 0 01-.0219.1111c-.6337.1785-1.2773.3305-1.9312.4561a.0767.0767 0 00-.0407.1067c.3607.698.7719 1.3626 1.225 1.9932a.076.076 0 00.0842.0286c1.9611-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></svg>
+      </a>
+
+    </nav>
+
+
+    <!-- ============ PLAYER — TWITCH ============ -->
+
+    <div class="player-wrap">
+
+      <a
+        class="player"
+        href="https://www.twitch.tv/assassina_katgr"
+        target="_blank" rel="noopener"
+        aria-label="Watch on Twitch"
+      >
+
+        <span class="player-art silk" aria-hidden="true">
+
+          <span class="play-btn">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </span>
+
+        </span>
+
+        <span class="player-body">
+
+          <span class="player-row">
+
+            <span class="player-titles">
+              <strong><span class="live-dot" aria-hidden="true"></span>Catch the next stream.</strong>
+              <span>Assassina_KatGR · Live on Twitch</span>
+            </span>
+
+            <span class="player-brand" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/></svg>
+            </span>
+
+          </span>
+
+          <span class="player-progress" aria-hidden="true"><span></span></span>
+
+        </span>
+
+      </a>
+
+    </div>
+
+
+    <!-- ============ LINKS ============ -->
+
+    <section class="list-section" aria-label="Explore">
+
+      <ul class="rows">
+
+        <li>
+          <a
+            class="row-link"
+            href="https://www.instagram.com/assassinakatgr/"
+            target="_blank" rel="noopener"
+          >
+            <span class="row-thumb silk" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"/></svg>
+            </span>
+            <span class="row-label">Instagram</span>
+            <span class="row-num">01</span>
+          </a>
+        </li>
+
+
+        <li>
+          <a
+            class="row-link"
+            href="https://www.youtube.com/channel/UCI0XS1JaOuUCAPsI_MWtgSQ"
+            target="_blank" rel="noopener"
+          >
+            <span class="row-thumb silk" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </span>
+            <span class="row-label">YouTube</span>
+            <span class="row-num">02</span>
+          </a>
+        </li>
+
+
+        <li>
+          <a
+            class="row-link"
+            href="https://www.tiktok.com/@assassina_katgr"
+            target="_blank" rel="noopener"
+          >
+            <span class="row-thumb silk" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+            </span>
+            <span class="row-label">TikTok</span>
+            <span class="row-num">03</span>
+          </a>
+        </li>
+
+
+        <li>
+          <a
+            class="row-link"
+            href="https://discord.gg/VjPJ2fzdJh"
+            target="_blank" rel="noopener"
+          >
+            <span class="row-thumb silk" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.1251-1.2949-.2761-1.9274-.4532-.0513-.0147-.0631-.0796-.0231-.1108.1295-.0961.2585-.1962.3824-.2966a.0742.0742 0 01.0775-.0103c3.9278 1.7933 8.18 1.7933 12.0618 0a.0739.0739 0 01.0785.0095c.1239.1005.2529.2015.3832.2976a.0761.0761 0 01-.0219.1111c-.6337.1785-1.2773.3305-1.9312.4561a.0767.0767 0 00-.0407.1067c.3607.698.7719 1.3626 1.225 1.9932a.076.076 0 00.0842.0286c1.9611-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></svg>
+            </span>
+            <span class="row-label">Discord</span>
+            <span class="row-num">04</span>
+          </a>
+        </li>
+
+      </ul>
+
+    </section>
+
+
+    <!-- ============ STREAM GOALS ============ -->
+
+    <section class="goals-section" aria-label="Stream goals">
+
+      <h2 class="kicker">Stream Goals</h2>
+
+      <div class="goals-list">
+
+
+        <!-- FOLLOWERS -->
+
+        <div class="goal">
+
+          <div class="goal-head">
+            <span>Followers</span>
+            <em>580 / 580</em>
+          </div>
+
+          <div class="goal-bar">
+            <span style="width:100%"></span>
+          </div>
+
+          <small class="goal-note">Goal achieved</small>
+
+        </div>
+
+
+        <!-- SUB POINTS -->
+
+        <div class="goal">
+
+          <div class="goal-head">
+            <span>Sub points</span>
+            <em>15 / 40</em>
+          </div>
+
+          <div class="goal-bar">
+            <span style="width:37.5%"></span>
+          </div>
+
+          <small class="goal-note">25 more to go</small>
+
+        </div>
+
+
+        <!-- BITS -->
+
+        <div class="goal">
+
+          <div class="goal-head">
+            <span>Bits</span>
+            <em>595 / 1000</em>
+          </div>
+
+          <div class="goal-bar">
+            <span style="width:59.5%"></span>
+          </div>
+
+          <small class="goal-note">405 more to go</small>
+
+        </div>
+
+
+      </div>
+
+    </section>
+
+
+    <!-- ============ COMMUNITY ============ -->
+
+    <section class="community-section" aria-label="Community">
+
+      <a
+        class="community"
+        href="https://discord.gg/VjPJ2fzdJh"
+        target="_blank" rel="noopener"
+      >
+
+        <span class="community-thumb silk" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.1251-1.2949-.2761-1.9274-.4532-.0513-.0147-.0631-.0796-.0231-.1108.1295-.0961.2585-.1962.3824-.2966a.0742.0742 0 01.0775-.0103c3.9278 1.7933 8.18 1.7933 12.0618 0a.0739.0739 0 01.0785.0095c.1239.1005.2529.2015.3832.2976a.0761.0761 0 01-.0219.1111c-.6337.1785-1.2773.3305-1.9312.4561a.0767.0767 0 00-.0407.1067c.3607.698.7719 1.3626 1.225 1.9932a.076.076 0 00.0842.0286c1.9611-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></svg>
+        </span>
+
+        <span>
+          <h2>Come hang out.</h2>
+          <p>Meet the community and play together.</p>
+        </span>
+
+        <span class="join-label">Join</span>
+
+      </a>
+
+    </section>
+
+
+    <!-- ============ ABOUT ============ -->
+
+    <section class="about-section" aria-label="About Kat">
+
+      <h2 class="kicker">About Kat</h2>
+
+      <p>
+        Hello, hello! My name is Dimitra, but you can call me Assassina or just
+        Kat! I am a Tenno player, but I enjoy playing RPG solo games and online
+        games with friends. Hope you enjoy your stay and welcome!
+      </p>
+
+      <div class="chips">
+        <span class="chip">Tenno</span>
+        <span class="chip">RPG</span>
+        <span class="chip">Solo Games</span>
+        <span class="chip">Multiplayer</span>
+      </div>
+
+    </section>
+
+
+    <!-- ============ FOOTER ============ -->
+
+    <footer>
+      Assassina_KatGR · Creator Hub · <span id="year">2026</span>
+    </footer>
+
+  </main>
+
+
+  <script>
+    // Keep the footer year current.
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Hero background video: force muted playback, respect reduced motion.
+    var heroVideo = document.querySelector(".hero-video");
+    if (heroVideo) {
+      heroVideo.muted = true;
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        heroVideo.play().catch(function () {});
+      }
+    }
+  </script>
+
+</body>
+</html>
