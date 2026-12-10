@@ -1,0 +1,31 @@
+{
+  "name": "Assassina_KatGR",
+  "short_name": "Assassina",
+  "description": "Tenno player, RPG gamer and Twitch streamer. Watch live, join the Discord, follow the stream goals.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ECE7DC",
+  "theme_color": "#101B14",
+  "icons": [
+    {
+      "src": "src/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "src/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "src/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
