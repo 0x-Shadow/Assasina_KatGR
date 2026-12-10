@@ -1897,6 +1897,14 @@
       document.addEventListener("visibilitychange", function () {
         if (!document.hidden) refreshLive();
       });
+
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("/sw.js").catch(function (error) {
+            console.error("Service worker registration failed:", error);
+          });
+        });
+      }
     })();
   </script>
 

@@ -48,11 +48,25 @@ All in `index.html`:
 - **Stream goals** — each `.goal` carries `data-current` and `data-target`; the bar width,
   the `x / y` label and the "N more to go" note are calculated from them. The Followers
   goal is refreshed from Twitch automatically.
+- **Best Clips** — update each clip card in `index.html` (title, duration, views, date and
+  Twitch URL), and replace its matching image in `src/clips/`. Twitch does not provide
+  these public clip details through the page's keyless APIs, so verify them against the
+  clip page when refreshing.
 - **Channel name / polling** — `CHANNEL`, `LIVE_REFRESH_MS` and `FOLLOW_REFRESH_MS` at the
   top of the script.
 - **Link previews** — the `og:` / `twitter:` tags and `<link rel="canonical">` currently
   point at `https://assasina-katgr.pages.dev/`; change them if the site moves
   to a custom domain.
+
+## Install and offline use
+
+The site includes a web app manifest and a service worker. After the first successful
+visit over HTTPS, the home page and local images are cached for offline browsing; live
+Twitch and Discord data still require a connection. To update the cached site after
+deploying changes, open the site online once so the browser can refresh the cache.
+
+Temporary clip research files (`.tmp/` and `.clips.json`) are ignored by Git; keep the
+curated thumbnails in `src/clips/`.
 
 ## Deploy
 
