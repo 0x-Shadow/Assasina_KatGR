@@ -407,6 +407,8 @@
     /* ---- Portrait circle straddling hero/cream ---- */
 
     .portrait-wrap {
+      position: relative;
+      z-index: 3;
       display: flex;
       justify-content: center;
       margin-top: -120px;
@@ -415,6 +417,8 @@
 
     .portrait {
       position: relative;
+      /* Sit above the hero's video/scrim/grain (they use positive z-index) */
+      z-index: 3;
       width: min(232px, 62vw);
       aspect-ratio: 1;
       border-radius: 50%;
