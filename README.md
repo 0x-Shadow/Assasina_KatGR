@@ -44,10 +44,12 @@ All in `index.html`:
 - **Channel name / polling** — `CHANNEL`, `LIVE_REFRESH_MS` and `FOLLOW_REFRESH_MS` at the
   top of the script.
 - **Link previews** — the `og:` / `twitter:` tags and `<link rel="canonical">` currently
-  point at `https://0x-shadow.github.io/Assasina_KatGR/`; change them if the site moves
+  point at `https://assasina-katgr.pages.dev/`; change them if the site moves
   to a custom domain.
 
 ## Deploy
 
-Static hosting only — GitHub Pages, Netlify, Vercel or Cloudflare Pages all work as-is.
+Live at <https://assasina-katgr.pages.dev/> on Cloudflare Pages: pushing to `main`
+deploys automatically. It is plain static files, so GitHub Pages, Netlify or Vercel
+work the same way if needed.
 
