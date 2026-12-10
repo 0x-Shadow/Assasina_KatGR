@@ -7,6 +7,45 @@ Link-in-bio page for Assassina_KatGR — Tenno player, RPG gamer and streamer.
 - `index.html` — the page (no build step, no dependencies)
 - `src/assasina.mp4` — hero background video (looping)
 - `src/assasina.png` — profile photo
+- `src/og.jpg` — 1200x630 link-preview image (Discord, X/Twitter, Telegram)
+
+## Live data (no API key)
+
+The page reads public Twitch data through [DecAPI](https://decapi.me), which needs no
+account, token or key and allows cross-origin requests from any site:
+
+| On the page | Source | Updates |
+| --- | --- | --- |
+| Live / offline state, stream title, game, uptime, viewer count | `decapi.me/twitch/…` | every 60s (paused while the tab is hidden) |
+| Followers (Stream Goals) | `decapi.me/twitch/followcount/assassina_katgr` | every 5 min |
+| Discord members / online | public Discord invite API (`discord.com/api/v10/invites/…`) | every 10 min |
+| Sub points, Bits | manual | edit the markup |
+
+Sub points and Bits cannot be read without the broadcaster logging in — Twitch only
+exposes subscription and bits totals to the channel owner, so no keyless source exists.
+Those two goals stay in the HTML and are updated by hand.
+
+Worth knowing:
+
+- If the API is unreachable the page keeps its static copy instead of showing a wrong state.
+- Everything degrades gracefully: JavaScript off, slow connection or reduced motion still
+  shows a complete page, and the hero video is skipped on data-saver / 2G.
+- The document title becomes `LIVE — …` while the stream is up, so tabs and bookmarks
+  advertise the stream.
+
+## Editing content
+
+All in `index.html`:
+
+- **Links** — the numbered `.rows` list (icons, labels, order and numbers).
+- **Stream goals** — each `.goal` carries `data-current` and `data-target`; the bar width,
+  the `x / y` label and the "N more to go" note are calculated from them. The Followers
+  goal is refreshed from Twitch automatically.
+- **Channel name / polling** — `CHANNEL`, `LIVE_REFRESH_MS` and `FOLLOW_REFRESH_MS` at the
+  top of the script.
+- **Link previews** — the `og:` / `twitter:` tags and `<link rel="canonical">` currently
+  point at `https://0x-shadow.github.io/Assasina_KatGR/`; change them if the site moves
+  to a custom domain.
 
 ## Deploy
 
