@@ -19,8 +19,8 @@ account, token or key and allows cross-origin requests from any site:
 | On the page | Source | Updates |
 | --- | --- | --- |
 | Live / offline state, stream title, game, uptime, viewer count | `decapi.me/twitch/…` | every 60s (paused while the tab is hidden) |
-| Followers (Stream Goals) | `decapi.me/twitch/followcount/assassina_katgr` | every 5 min |
-| Discord members / online | public Discord invite API (`discord.com/api/v10/invites/…`) | every 10 min |
+| Followers (Stream Goals) | `decapi.me/twitch/followcount/assassina_katgr` | every 5 min (paused while hidden) |
+| Discord members / online | public Discord invite API (`discord.com/api/v10/invites/…`) | every 10 min (paused while hidden) |
 | Sub points, Bits | manual | edit the markup |
 
 Sub points and Bits cannot be read without the broadcaster logging in — Twitch only
@@ -62,8 +62,11 @@ All in `index.html`:
 
 The site includes a web app manifest and a service worker. After the first successful
 visit over HTTPS, the home page and local images are cached for offline browsing; live
-Twitch and Discord data still require a connection. To update the cached site after
-deploying changes, open the site online once so the browser can refresh the cache.
+Twitch and Discord data still require a connection. The service worker checks page and
+image requests against the network and refreshes its cache on successful responses.
+When changing the precached offline shell or assets, increment `CACHE_NAME` in `sw.js`.
+The updated worker activates automatically; a page already open may need a reload to
+show the new version.
 
 Temporary clip research files (`.tmp/` and `.clips.json`) are ignored by Git; keep the
 curated thumbnails in `src/clips/`.

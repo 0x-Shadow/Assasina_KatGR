@@ -1,6 +1,7 @@
 "use strict";
 
-var CACHE_NAME = "assasina-static-v1";
+// Bump this name whenever the offline shell or any precached asset changes.
+var CACHE_NAME = "assasina-static-v2";
 var PRECACHE_URLS = [
   "/",
   "/404.html",

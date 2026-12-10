@@ -1625,6 +1625,7 @@
       }
 
       var liveRequestInFlight = false;
+      var hasLiveCheck = false;
 
       function refreshLive() {
         if (liveRequestInFlight || document.hidden) return;
@@ -1632,7 +1633,11 @@
 
         get("uptime/" + CHANNEL)
           .then(function (uptime) {
+            if (/invalid|no data|error|rate limit/i.test(uptime)) {
+              throw new Error("Twitch status response was not usable");
+            }
             if (isOffline(uptime)) {
+              hasLiveCheck = true;
               setOffline();
               return null;
             }
@@ -1642,6 +1647,7 @@
               get("game/" + CHANNEL).catch(function () { return ""; }),
               get("title/" + CHANNEL).catch(function () { return ""; })
             ]).then(function (results) {
+              hasLiveCheck = true;
               setLive({
                 uptime: uptime,
                 viewers: parseInt(results[0].replace(/\D/g, ""), 10) || 0,
@@ -1651,7 +1657,10 @@
             });
           })
           .catch(function () {
-            /* API unreachable — keep the static copy rather than show a wrong state. */
+            // Keep a previously confirmed state; clarify the initial unknown state.
+            if (!hasLiveCheck && heroStatusText) {
+              heroStatusText.textContent = "Live status temporarily unavailable";
+            }
           })
           .then(function () {
             liveRequestInFlight = false;
@@ -1700,7 +1709,8 @@
 
       function refreshFollowers() {
         var followersGoal = document.querySelector('[data-goal="followers"]');
-        if (!followersGoal) return;
+        if (!followersGoal || document.hidden || followersRequestInFlight) return;
+        followersRequestInFlight = true;
 
         get("followcount/" + CHANNEL)
           .then(function (text) {
@@ -1709,7 +1719,10 @@
             followersGoal.setAttribute("data-current", count);
             renderGoals();
           })
-          .catch(function () {});
+          .catch(function () {})
+          .then(function () {
+            followersRequestInFlight = false;
+          });
       }
 
       /* =========================================================
@@ -1717,9 +1730,12 @@
       ========================================================== */
 
       var discordStats = document.getElementById("discord-stats");
+      var followersRequestInFlight = false;
+      var discordRequestInFlight = false;
 
       function refreshDiscord() {
-        if (!discordStats) return;
+        if (!discordStats || document.hidden || discordRequestInFlight) return;
+        discordRequestInFlight = true;
 
         fetch("https://discord.com/api/v10/invites/" + DISCORD_INVITE + "?with_counts=true", {
           cache: "no-store"
@@ -1738,6 +1754,9 @@
           })
           .catch(function () {
             /* Keep the static copy if Discord is unreachable. */
+          })
+          .then(function () {
+            discordRequestInFlight = false;
           });
       }
 
@@ -1895,7 +1914,11 @@
       setInterval(refreshDiscord, DISCORD_REFRESH_MS);
 
       document.addEventListener("visibilitychange", function () {
-        if (!document.hidden) refreshLive();
+        if (!document.hidden) {
+          refreshLive();
+          refreshFollowers();
+          refreshDiscord();
+        }
       });
 
       if ("serviceWorker" in navigator) {
