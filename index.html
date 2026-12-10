@@ -67,6 +67,7 @@
   />
 
   <link rel="preconnect" href="https://decapi.me" crossorigin />
+  <link rel="preload" as="image" href="src/hero.jpg" fetchpriority="high" />
 
   <noscript>
     <style>
@@ -85,7 +86,7 @@
       --cream: #ECE7DC;
       --cream-dim: rgba(236, 231, 220, 0.64);
       --ink: #101B14;            /* page-dark / hero */
-      --card-dark: #13221A;      /* player & community cards */
+      --card-dark: #13221A;      /* community card */
       --orange: #C9762E;
       --orange-hi: #E29A4C;
       --orange-deep: #8F4E1D;
@@ -105,6 +106,10 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+    }
+
+    [hidden] {
+      display: none !important;
     }
 
     body {
@@ -197,15 +202,29 @@
       flex-direction: column;
       align-items: center;
 
-      min-height: clamp(340px, 96vw, 440px);
+      min-height: clamp(410px, 108vw, 540px);
       padding:
-        calc(env(safe-area-inset-top, 0px) + 34px)
+        calc(env(safe-area-inset-top, 0px) + 30px)
         var(--gutter)
-        150px;
+        140px;
       text-align: center;
     }
 
-    /* Accessible heading — the video carries the visual name */
+    /* Filmic grain over the hero, keeps the video from looking flat */
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.28;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+    }
+
+    /* ---- Hero identity ---- */
+
     .sr-only {
       position: absolute;
       width: 1px;
@@ -241,6 +260,125 @@
       background: rgba(236, 231, 220, 0.38);
     }
 
+    /* ---- Intro: tagline, live title, call to action ---- */
+
+    .intro {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      padding: 26px var(--gutter) 0;
+      text-align: center;
+    }
+
+    .hero-line {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .hero-title {
+      max-width: 34ch;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 16px;
+      line-height: 1.5;
+      color: rgba(20, 27, 22, 0.84);
+
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* ---- Primary call to action ---- */
+
+    .cta {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+
+      padding: 15px 28px;
+      border-radius: 999px;
+
+      background: var(--ink);
+      color: var(--cream);
+
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      white-space: nowrap;
+
+      box-shadow: 0 12px 28px rgba(16, 27, 20, 0.24);
+      transition: transform 0.25s cubic-bezier(0.22, 0.9, 0.32, 1),
+                  box-shadow 0.25s ease,
+                  background 0.25s ease,
+                  color 0.25s ease;
+    }
+
+    .cta svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* light sweep on hover */
+    .cta::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        105deg,
+        transparent 32%,
+        rgba(255, 255, 255, 0.6) 47%,
+        transparent 62%
+      );
+      transform: translateX(-130%);
+      transition: transform 0.75s ease;
+      pointer-events: none;
+    }
+
+    .cta:hover {
+      transform: translateY(-2px);
+      background: #1B2C22;
+      color: #fff;
+      box-shadow: 0 18px 38px rgba(16, 27, 20, 0.3);
+    }
+
+    .cta:hover::after {
+      transform: translateX(130%);
+    }
+
+    .cta:active {
+      transform: translateY(0) scale(0.985);
+    }
+
+    .cta.is-live {
+      background: linear-gradient(100deg, var(--orange-deep), var(--orange) 55%, var(--orange-hi));
+      color: #fff;
+      box-shadow: 0 16px 40px rgba(143, 78, 29, 0.5);
+    }
+
+    .cta.is-live:hover {
+      background: linear-gradient(100deg, #a35a22, #d8863a 55%, var(--orange-hi));
+      box-shadow: 0 22px 50px rgba(143, 78, 29, 0.6);
+    }
+
+    .cta.is-live::after {
+      background: linear-gradient(
+        105deg,
+        transparent 32%,
+        rgba(255, 255, 255, 0.42) 47%,
+        transparent 62%
+      );
+    }
+
     /* ---- Hero background video ---- */
 
     .hero-video {
@@ -271,7 +409,7 @@
     .portrait-wrap {
       display: flex;
       justify-content: center;
-      margin-top: -172px;
+      margin-top: -120px;
       padding-inline: var(--gutter);
     }
 
@@ -287,6 +425,17 @@
         inset 0 0 0 1px rgba(255, 255, 255, 0.09),
         0 0 0 6px var(--cream),
         0 28px 64px rgba(16, 27, 20, 0.4);
+
+      transition: box-shadow 0.5s ease;
+    }
+
+    .portrait.is-live {
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+        0 0 0 6px var(--cream),
+        0 0 0 8px rgba(201, 118, 46, 0.55),
+        0 0 42px 14px rgba(201, 118, 46, 0.28),
+        0 28px 64px rgba(16, 27, 20, 0.4);
     }
 
     .portrait img {
@@ -299,82 +448,8 @@
     }
 
     /* =========================
-       PLAYER — TWITCH CARD
+       LIVE DOT
     ========================= */
-
-    .player-wrap {
-      padding: 34px var(--gutter) 0;
-    }
-
-    .player {
-      display: grid;
-      grid-template-columns: 96px 1fr;
-      border-radius: 14px;
-      overflow: hidden;
-      background: var(--card-dark);
-      box-shadow: 0 18px 44px rgba(16, 27, 20, 0.28);
-
-      transition: transform 0.22s cubic-bezier(0.25, 0.9, 0.35, 1.2),
-                  box-shadow 0.22s ease;
-    }
-
-    .player:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 24px 54px rgba(16, 27, 20, 0.34);
-    }
-
-    .player-art {
-      position: relative;
-      min-height: 96px;
-      display: grid;
-      place-items: center;
-    }
-
-    .player-art.silk {
-      border-radius: 0;
-    }
-
-    .play-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      border: 1.5px solid var(--cream);
-      display: grid;
-      place-items: center;
-      background: rgba(16, 27, 20, 0.25);
-    }
-
-    .play-btn svg {
-      width: 13px;
-      height: 13px;
-      fill: var(--cream);
-      margin-left: 2px;
-    }
-
-    .player-body {
-      padding: 14px 16px 12px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-width: 0;
-    }
-
-    .player-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-    }
-
-    .player-titles strong {
-      display: flex;
-      align-items: center;
-      font-family: var(--sans);
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 0.01em;
-      color: var(--cream);
-    }
 
     .live-dot {
       width: 7px;
@@ -388,40 +463,6 @@
     @keyframes pulseDot {
       0%, 100% { opacity: 1; transform: scale(1); }
       50%      { opacity: 0.45; transform: scale(0.8); }
-    }
-
-    .player-titles span {
-      display: block;
-      margin-top: 2px;
-      font-size: 12.5px;
-      color: rgba(236, 231, 220, 0.55);
-    }
-
-    .player-brand {
-      flex-shrink: 0;
-      padding-top: 2px;
-    }
-
-    .player-brand svg {
-      width: 19px;
-      height: 19px;
-      fill: var(--cream-dim);
-    }
-
-    .player-progress {
-      height: 3px;
-      border-radius: 999px;
-      background: rgba(236, 231, 220, 0.16);
-      overflow: hidden;
-      margin-top: 12px;
-    }
-
-    .player-progress span {
-      display: block;
-      height: 100%;
-      width: 62%;
-      border-radius: inherit;
-      background: linear-gradient(90deg, var(--orange), var(--orange-hi));
     }
 
     /* =========================
@@ -479,11 +520,26 @@
       z-index: 1;
     }
 
+    .row-text {
+      display: block;
+      min-width: 0;
+    }
+
     .row-label {
+      display: block;
       font-size: 14px;
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
+    }
+
+    .row-sub {
+      display: block;
+      margin-top: 3px;
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--muted);
     }
 
     .row-num {
@@ -498,6 +554,20 @@
     /* =========================
        SECTION HEADINGS
     ========================= */
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .section-head::after {
+      content: "";
+      flex: 1 1 auto;
+      height: 1px;
+      background: var(--line);
+    }
 
     .kicker {
       font-size: 10.5px;
@@ -705,7 +775,7 @@
     /* Poster stays behind the video, so the hero still looks right when
        the video is skipped (save-data, reduced motion, autoplay blocked). */
     .hero {
-      background-image: url("src/assasina.png");
+      background-image: url("src/hero.jpg");
       background-size: cover;
       background-position: 45% 50%;
     }
@@ -733,78 +803,7 @@
       display: none;
     }
 
-    /* Offline: no fake red "live" cue */
-    .player:not(.is-live) .live-dot {
-      background: rgba(236, 231, 220, 0.45);
-      animation: none;
-    }
 
-    .player:not(.is-live) .player-progress {
-      display: none;
-    }
-
-    .player.is-live {
-      box-shadow:
-        0 0 0 1px rgba(226, 154, 76, 0.45),
-        0 18px 44px rgba(143, 78, 29, 0.42);
-    }
-
-    .player.is-live:hover {
-      box-shadow:
-        0 0 0 1px rgba(226, 154, 76, 0.65),
-        0 24px 54px rgba(143, 78, 29, 0.5);
-    }
-
-    .player-titles {
-      flex: 1 1 auto;
-      min-width: 0;
-    }
-
-    .player-titles strong {
-      min-width: 0;
-    }
-
-    .player-titles strong #stream-state {
-      flex: 1 1 auto;
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .player-titles span {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .player.is-live .play-btn {
-      background: rgba(201, 118, 46, 0.55);
-      border-color: #fff;
-    }
-
-    /* The progress line reads as a live signal instead of a fake bar */
-    .player-progress span {
-      width: 0;
-      transition: width 0.6s cubic-bezier(0.22, 0.9, 0.32, 1);
-    }
-
-    .player.is-live .player-progress span {
-      width: 100%;
-      background: linear-gradient(
-        90deg,
-        rgba(201, 118, 46, 0.25),
-        var(--orange-hi),
-        rgba(201, 118, 46, 0.25)
-      );
-      background-size: 200% 100%;
-      animation: sweep 2.6s linear infinite;
-    }
-
-    @keyframes sweep {
-      from { background-position: 100% 0; }
-      to   { background-position: -100% 0; }
-    }
 
     /* =========================
        TOAST
@@ -866,12 +865,15 @@
 
     @media (min-width: 700px) {
       .hero {
-        padding-top: calc(env(safe-area-inset-top, 0px) + 52px);
-        min-height: 500px;
+        padding-top: calc(env(safe-area-inset-top, 0px) + 48px);
+        padding-bottom: 152px;
+        min-height: 560px;
       }
       .hero-video { object-position: center; }
       .portrait { width: 250px; }
-      .portrait-wrap { margin-top: -186px; }
+      .portrait-wrap { margin-top: -140px; }
+      .hero-title { font-size: 17px; }
+      .intro { padding-top: 30px; }
     }
 
     /* =========================
@@ -908,7 +910,7 @@
       <video
         class="hero-video"
         src="src/assasina.mp4"
-        poster="src/assasina.png"
+        poster="src/hero.jpg"
         autoplay
         muted
         loop
@@ -921,9 +923,9 @@
       <div class="hero-scrim" aria-hidden="true"></div>
 
       <p class="announce" id="hero-status" aria-live="polite">
-      <span class="live-dot" aria-hidden="true"></span>
-      <span id="hero-status-text">New content dropping soon</span>
-    </p>
+        <span class="live-dot" aria-hidden="true"></span>
+        <span id="hero-status-text">New content dropping soon</span>
+      </p>
 
       <h1 class="sr-only">Assassina_KatGR</h1>
 
@@ -948,58 +950,33 @@
     </div>
 
 
+    <!-- ============ INTRO ============ -->
 
+    <section class="intro" aria-label="Watch and follow" data-reveal>
 
-    <!-- ============ PLAYER — TWITCH ============ -->
+      <p class="hero-title" id="hero-title" hidden></p>
 
-    <div class="player-wrap" data-reveal>
+      <p class="hero-line" id="hero-line">Tenno · RPG Gamer · Streamer</p>
 
       <a
-        class="player"
-        id="player"
+        class="cta"
+        id="hero-cta"
         href="https://www.twitch.tv/assassina_katgr"
         target="_blank" rel="noopener"
         aria-label="Watch Assassina_KatGR on Twitch"
       >
-
-        <span class="player-art silk" aria-hidden="true">
-
-          <span class="play-btn">
-            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-          </span>
-
-        </span>
-
-        <span class="player-body">
-
-          <span class="player-row">
-
-            <span class="player-titles">
-              <strong>
-                <span class="live-dot" aria-hidden="true"></span>
-                <span id="stream-state">Catch the next stream.</span>
-              </strong>
-              <span id="stream-sub">Assassina_KatGR · Live on Twitch</span>
-            </span>
-
-            <span class="player-brand" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/></svg>
-            </span>
-
-          </span>
-
-          <span class="player-progress" aria-hidden="true"><span></span></span>
-
-        </span>
-
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/></svg>
+        <span id="cta-label">Watch on Twitch</span>
       </a>
 
-    </div>
+    </section>
 
 
     <!-- ============ LINKS ============ -->
 
     <section class="list-section" aria-label="Explore" data-reveal>
+
+      <h2 class="section-head"><span class="kicker">Elsewhere</span></h2>
 
       <ul class="rows">
 
@@ -1012,7 +989,10 @@
             <span class="row-thumb silk" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"/></svg>
             </span>
-            <span class="row-label">Instagram</span>
+            <span class="row-text">
+              <span class="row-label">Instagram</span>
+              <span class="row-sub">Behind the scenes</span>
+            </span>
             <span class="row-num">01</span>
           </a>
         </li>
@@ -1027,7 +1007,10 @@
             <span class="row-thumb silk" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
             </span>
-            <span class="row-label">YouTube</span>
+            <span class="row-text">
+              <span class="row-label">YouTube</span>
+              <span class="row-sub">Videos &amp; highlights</span>
+            </span>
             <span class="row-num">02</span>
           </a>
         </li>
@@ -1042,7 +1025,10 @@
             <span class="row-thumb silk" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
             </span>
-            <span class="row-label">TikTok</span>
+            <span class="row-text">
+              <span class="row-label">TikTok</span>
+              <span class="row-sub">Clips, edits &amp; chaos</span>
+            </span>
             <span class="row-num">03</span>
           </a>
         </li>
@@ -1057,7 +1043,10 @@
             <span class="row-thumb silk" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.1251-1.2949-.2761-1.9274-.4532-.0513-.0147-.0631-.0796-.0231-.1108.1295-.0961.2585-.1962.3824-.2966a.0742.0742 0 01.0775-.0103c3.9278 1.7933 8.18 1.7933 12.0618 0a.0739.0739 0 01.0785.0095c.1239.1005.2529.2015.3832.2976a.0761.0761 0 01-.0219.1111c-.6337.1785-1.2773.3305-1.9312.4561a.0767.0767 0 00-.0407.1067c.3607.698.7719 1.3626 1.225 1.9932a.076.076 0 00.0842.0286c1.9611-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></svg>
             </span>
-            <span class="row-label">Discord</span>
+            <span class="row-text">
+              <span class="row-label">Discord</span>
+              <span class="row-sub">Community &amp; game nights</span>
+            </span>
             <span class="row-num">04</span>
           </a>
         </li>
@@ -1071,7 +1060,7 @@
 
     <section class="goals-section" id="goals" aria-label="Stream goals" data-reveal>
 
-      <h2 class="kicker">Stream Goals</h2>
+      <h2 class="section-head"><span class="kicker">Stream Goals</span></h2>
 
       <div class="goals-list">
 
@@ -1165,7 +1154,7 @@
 
     <section class="about-section" aria-label="About Kat" data-reveal>
 
-      <h2 class="kicker">About Kat</h2>
+      <h2 class="section-head"><span class="kicker">About Kat</span></h2>
 
       <p>
         Hello, hello! My name is Dimitra, but you can call me Assassina or just
@@ -1227,9 +1216,11 @@
 
       var heroStatus = document.getElementById("hero-status");
       var heroStatusText = document.getElementById("hero-status-text");
-      var player = document.getElementById("player");
-      var streamState = document.getElementById("stream-state");
-      var streamSub = document.getElementById("stream-sub");
+      var heroTitle = document.getElementById("hero-title");
+      var heroLine = document.getElementById("hero-line");
+      var cta = document.getElementById("hero-cta");
+      var ctaLabel = document.getElementById("cta-label");
+      var portrait = document.querySelector(".portrait");
       var baseTitle = document.title;
 
       function isOffline(text) {
@@ -1248,31 +1239,45 @@
       function setOffline() {
         if (heroStatus) heroStatus.classList.remove("is-live");
         if (heroStatusText) heroStatusText.textContent = "New content dropping soon";
-        if (player) {
-          player.classList.remove("is-live");
-          player.setAttribute("aria-label", "Watch Assassina_KatGR on Twitch");
+        if (portrait) portrait.classList.remove("is-live");
+        if (cta) {
+          cta.classList.remove("is-live");
+          cta.setAttribute("aria-label", "Watch Assassina_KatGR on Twitch");
         }
-        if (streamState) streamState.textContent = "Catch the next stream.";
-        if (streamSub) streamSub.textContent = "Assassina_KatGR · Offline right now";
+        if (ctaLabel) ctaLabel.textContent = "Watch on Twitch";
+        if (heroTitle) {
+          heroTitle.hidden = true;
+          heroTitle.textContent = "";
+        }
+        if (heroLine) heroLine.textContent = "Tenno · RPG Gamer · Streamer";
         document.title = baseTitle;
       }
 
       function setLive(info) {
-        var watching = info.viewers > 0 ? fmt(info.viewers) + " watching" : "live now";
+        var watching = info.viewers > 0 ? fmt(info.viewers) + " watching" : "live right now";
 
         if (heroStatus) heroStatus.classList.add("is-live");
         if (heroStatusText) heroStatusText.textContent = "Live now · " + watching;
-        if (player) {
-          player.classList.add("is-live");
-          player.setAttribute("aria-label", "Watch Assassina_KatGR live on Twitch: " + (info.title || "stream"));
+        if (portrait) portrait.classList.add("is-live");
+        if (cta) {
+          cta.classList.add("is-live");
+          cta.setAttribute("aria-label", "Watch Assassina_KatGR live on Twitch: " + (info.title || "stream"));
         }
-        if (streamState) streamState.textContent = info.title || "Live on Twitch";
-        if (streamSub) {
-          var sub = [];
-          if (info.game) sub.push(info.game);
-          if (info.uptime) sub.push("live " + shortDuration(info.uptime));
-          streamSub.textContent = sub.join(" · ") || "Assassina_KatGR · Live on Twitch";
+        if (ctaLabel) ctaLabel.textContent = "Watch live now";
+
+        if (heroTitle) {
+          heroTitle.textContent = info.title || "";
+          heroTitle.hidden = !info.title;
         }
+
+        if (heroLine) {
+          var meta = [];
+          if (info.game) meta.push(info.game);
+          if (info.viewers > 0) meta.push(fmt(info.viewers) + " watching");
+          if (info.uptime) meta.push("live " + shortDuration(info.uptime));
+          heroLine.textContent = meta.join("  ·  ") || "Live on Twitch";
+        }
+
         document.title = "LIVE — Assassina_KatGR · " + (info.game || "Twitch");
       }
 

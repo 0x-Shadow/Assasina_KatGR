@@ -5,7 +5,9 @@ Link-in-bio page for Assassina_KatGR — Tenno player, RPG gamer and streamer.
 ## Structure
 
 - `index.html` — the page (no build step, no dependencies)
-- `src/assasina.mp4` — hero background video (looping)
+- `src/assasina.mp4` — hero background video (looping name animation)
+- `src/hero.jpg` — first video frame, used as its poster so the name still shows
+  when autoplay is blocked (iOS low-power mode, in-app browsers)
 - `src/assasina.png` — profile photo
 - `src/og.jpg` — 1200x630 link-preview image (Discord, X/Twitter, Telegram)
 
@@ -37,7 +39,12 @@ Worth knowing:
 
 All in `index.html`:
 
-- **Links** — the numbered `.rows` list (icons, labels, order and numbers).
+- **Hero** — the name animation is the video itself. Under the avatar, `.hero-line`
+  holds the tagline and the `Watch on Twitch` button (`.cta`). While the channel is
+  live the button turns amber and reads `Watch live now`, the stream title and
+  `game · viewers · uptime` appear under the avatar, and the avatar picks up an amber
+  ring; offline they disappear again.
+- **Links** — the numbered `.rows` list (icons, labels, subtitles, order and numbers).
 - **Stream goals** — each `.goal` carries `data-current` and `data-target`; the bar width,
   the `x / y` label and the "N more to go" note are calculated from them. The Followers
   goal is refreshed from Twitch automatically.
